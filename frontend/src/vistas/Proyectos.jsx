@@ -3,7 +3,6 @@ import { api } from "../api.js";
 import { montoMx } from "../ui.js";
 import { useDatos } from "../useDatos.js";
 
-const ESTADOS_PROYECTO = ["planeacion", "en_curso", "en_pausa", "entregado", "cancelado"];
 const ESTADOS_ENTREGABLE = ["pendiente", "en_proceso", "entregado"];
 
 const formVacio = {
@@ -89,7 +88,7 @@ export default function Proyectos() {
                 accion(() => api("POST", `/proyectos/${proyecto.id}/estado`, { estado: e.target.value }))
               }
             >
-              {ESTADOS_PROYECTO.map((s) => (
+              {[proyecto.estado, ...proyecto.siguientesEstados].map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
             </select>

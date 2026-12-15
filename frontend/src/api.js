@@ -5,7 +5,8 @@ export async function api(metodo, ruta, cuerpo) {
     headers: { "Content-Type": "application/json" },
     body: cuerpo ? JSON.stringify(cuerpo) : undefined,
   });
-  const datos = await respuesta.json();
-  if (!respuesta.ok) throw new Error(datos.error);
+  // Si el servidor responde algo que no es JSON (por ejemplo, un error del proxy), no se rompe la lectura
+  const datos = await respuesta.json().catch(() => null);
+  if (!respuesta.ok) throw new Error(datos?.error ?? `Error ${respuesta.status} del servidor`);
   return datos;
 }

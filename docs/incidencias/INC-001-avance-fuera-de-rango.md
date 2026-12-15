@@ -1,5 +1,6 @@
 # INC-001: El avance de un proyecto acepta porcentajes fuera de rango
 
+- **Estado:** corregida en `main` (validación en `src/validacion/esquemas.js` y restricción `CHECK` en la base de datos). La versión con el defecto sigue disponible en la rama `practica`.
 - **Tipo:** bug
 - **Módulo afectado:** proyectos
 - **Severidad:** media
