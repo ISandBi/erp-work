@@ -116,8 +116,8 @@ export default function Tickets() {
               <td>{t.reportadoPor}</td>
               <td>
                 <select value={t.estado} onChange={(e) => cambiarEstado(t.id, e.target.value)}>
-                  {ESTADOS.map((e) => (
-                    <option key={e} value={e}>{e}</option>
+                  {[t.estado, ...t.siguientesEstados].map((estado) => (
+                    <option key={estado} value={estado}>{estado}</option>
                   ))}
                 </select>
               </td>

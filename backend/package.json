@@ -1,14 +1,25 @@
 {
   "name": "isandbi-erp-backend",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Backend del ERP de práctica IS&BI",
+  "description": "Backend de la plataforma IS&BI",
   "main": "src/index.js",
   "scripts": {
-    "test": "node --test test/*.test.js",
-    "start": "node src/server.js"
+    "start": "node src/index.js",
+    "dev": "node --env-file=.env --watch src/index.js",
+    "migrar": "node src/db/migrar.js",
+    "seed": "node src/db/seed.js",
+    "test": "node --test test/unit/*.test.js test/http/*.test.js",
+    "test:integracion": "node --test test/integracion/*.test.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1",
+    "zod": "^3.25.0"
   }
 }
