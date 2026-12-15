@@ -10,7 +10,7 @@
     "migrar": "node src/db/migrar.js",
     "seed": "node src/db/seed.js",
     "test": "node --test test/unit/*.test.js test/http/*.test.js",
-    "test:integracion": "node --test test/integracion/*.test.js"
+    "test:integracion": "node --test --test-concurrency=1 test/integracion/*.test.js"
   },
   "engines": {
     "node": ">=22"
